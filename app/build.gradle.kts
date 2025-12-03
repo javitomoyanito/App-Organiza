@@ -4,9 +4,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     kotlin("plugin.serialization") version "2.0.21"
+    id("com.google.gms.google-services")
 }
 
-// Lógica de properties en Kotlin, movida al inicio
 val properties = Properties()
 val localPropertiesFile = project.rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
@@ -30,10 +30,12 @@ android {
 
     buildTypes {
         debug{
-            buildConfigField("String","OPENAI_API_KEY","\"${properties["OPENAI_API_KEY"]}\"")
+            //buildConfigField("String","OPENAI_API_KEY","\"${properties["OPENAI_API_KEY"]}\"")
+            buildConfigField("String","GEMINI_API_KEY","\"${properties["GEMINI_API_KEY"]}\"")
         }
         release {
-            buildConfigField("String","OPENAI_API_KEY","\"${properties["OPENAI_API_KEY"]}\"")
+            //buildConfigField("String","OPENAI_API_KEY","\"${properties["OPENAI_API_KEY"]}\"")
+            buildConfigField("String","GEMINI_API_KEY","\"${properties["GEMINI_API_KEY"]}\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -67,9 +69,11 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-firestore")
     implementation("com.github.bumptech.glide:glide:4.16.0")
 
-    // Todas las dependencias usan parentesis y comillas dobles
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
@@ -85,6 +89,9 @@ dependencies {
     implementation("io.ktor:ktor-client-okhttp:2.3.12")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")
+
+    //gemini
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 
 
 
