@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "409954458488",
+    "project_id": "organizapp-bac76",
+    "storage_bucket": "organizapp-bac76.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409954458488:android:f032172f347b2aec4f068d",
+        "android_client_info": {
+          "package_name": "com.example.frontorganizapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxVRSozIa_82r4f7dnBuDqDcLTTrby_5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
